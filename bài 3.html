@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>bài 3</title>
+</head>
+<body>
+<label>Đầu vào: </label>
+<input type="text" id="inputText">
+<button onclick="changeCase()">Chuyển đổi</button>
+<p><b>Kết quả:</b><span id="result"></span></p>
+<script>
+    function changeCase() {
+        let input = document.getElementById("inputText").value;
+        let result ="";
+        for (let i = 0; i < input.length; i++) {
+            let char = input[i];
+            if (char === char.toLowerCase()) {
+                result += char.toUpperCase();
+            } else {
+                result += char.toLowerCase();
+            }
+        }
+        document.getElementById("result").textContent = result;
+    }
+</script>
+</body>
+</html>

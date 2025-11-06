@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 2</title>
+</head>
+<body>
+<label>Đầu vào: </label>
+<input type="text" id="inputNumber">
+<button onclick="insertDash()">Thực hiện</button>
+
+<p><b>Kết quả:</b> <span id="result"></span></p>
+<script>
+    function insertDash() {
+        let input = document.getElementById("inputNumber").value;
+        let result = "";
+
+        for (let i = 0; i < input.length; i++) {
+            result += input[i];
+            if (parseInt(input[i]) % 2 === 0 && parseInt(input[i + 1]) % 2 === 0) {
+                result += "-";
+            }
+        }
+        document.getElementById("result").textContent = result;
+    }
+</script>
+</body>
+</html>

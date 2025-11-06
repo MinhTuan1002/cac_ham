@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chèn dấu "-" giữa các số chẵn</title>
+</head>
+<body>
+<h2>Bài 2: Chèn dấu "-" giữa các số chẵn</h2>
+<label>Nhập chuỗi số: </label>
+<input type="text" id="inputNumber" placeholder="Nhập ví dụ: 025468">
+<button onclick="insertDash()">Thực hiện</button>
+
+<p><b>Kết quả:</b> <span id="result"></span></p>
+
+<script>
+    function insertDash() {
+        let input = document.getElementById("inputNumber").value;
+        let result = "";
+
+        for (let i = 0; i < input.length; i++) {
+            result += input[i];
+            // Kiểm tra nếu cả số hiện tại và số sau nó đều là số chẵn
+            if (parseInt(input[i]) % 2 === 0 && parseInt(input[i + 1]) % 2 === 0) {
+                result += "-";
+            }
+        }
+
+        document.getElementById("result").textContent = result;
+    }
+</script>
+</body>
+</html>
